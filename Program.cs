@@ -1,7 +1,18 @@
+using Google.GenAI;
+using HotelManagement.Api.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen();
+
+builder.Services.AddSingleton<Client>(sp =>
+{
+var apiKey = Environment.GetEnvironmentVariable("GOOGLE_AI_API_KEY");
+return new Google.GenAI.Client(apiKey: apiKey);
+});
+
+builder.Services.AddScoped<AiSevice>();
 
 builder.WebHost.UseKestrel(options =>
 {
