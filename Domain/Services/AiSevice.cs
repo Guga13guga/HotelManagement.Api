@@ -1,8 +1,8 @@
 ﻿using Google.GenAI;
 using Google.GenAI.Interactions.Models.Interactions;
-using HotelManagement.Api.Dtos;
+using HotelManagement.Api.Domain.Dtos;
 
-namespace HotelManagement.Api.Services;
+namespace HotelManagement.Api.Domain.Services;
 
 public class AiSevice
 {

@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
-namespace HotelManagement.Api.Controllers;
+namespace HotelManagement.Api.UI.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]

@@ -1,10 +1,24 @@
 using Google.GenAI;
-using HotelManagement.Api.Services;
+using HotelManagement.Api.Domain.Interfaces;
+using HotelManagement.Api.Domain.Services;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen();
+builder.Services.AddScoped<IHotelService,HotelService>();
+
+builder.Services.AddAutoMapper(i =>
+{
+    i.AddProfile<HotelManagement.Api.Domain.Mappers.HotelMapper>();
+});
+
+builder.Services.AddDbContext<HotelManagement.Api.Core.Database.HotelDbContext>(options =>
+{
+    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+    options.UseNpgsql(connectionString);
+});
 
 builder.Services.AddSingleton<Client>(sp =>
 {

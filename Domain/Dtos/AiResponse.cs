@@ -1,4 +1,4 @@
-﻿namespace HotelManagement.Api.Dtos;
+﻿namespace HotelManagement.Api.Domain.Dtos;
 
 public class AiResponse
 {
