@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace HotelManagement.Api.Core.Entitites;
 
-[Table("Hotels")]
+[Table("Hotels",Schema = "Main")]
 public class Hotel : BaseEntity
 {
     [Required]
